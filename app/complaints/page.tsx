@@ -35,6 +35,7 @@ const Complaints = () => {
     { name: "Team", id: "team" },
     { name: "Contact", id: "contact" },
     { name: "Complaints", id: "complaints" },
+    { name: "Important Documents", id: "important-documents" },
   ];
 
   // Services data for footer
@@ -70,7 +71,13 @@ const Complaints = () => {
       window.location.href = "/complaints";
       return;
     }
-    
+
+    // Special case for important documents - navigate to documents page
+    if (sectionId === "important-documents") {
+      window.location.href = "/important-documents";
+      return;
+    }
+
     // For other items, redirect to home page with the section hash
     window.location.href = `/#${sectionId}`;
   };
@@ -258,7 +265,17 @@ const Complaints = () => {
                   </a>
                 </div>
               </div>
-              
+
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-amber-600 mt-1" />
+                <div>
+                  <div className="font-medium text-amber-900">PMEX Support</div>
+                  <a href="mailto:support@pmex.com.pk" className="text-amber-800/80 hover:text-amber-600">
+                    support@pmex.com.pk
+                  </a>
+                </div>
+              </div>
+
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-amber-600 mt-1" />
                 <div>

@@ -129,7 +129,14 @@ export default function Home() {
       setNavOpen(false);
       return;
     }
-    
+
+    // Special case for important documents - navigate to documents page
+    if (sectionId === "important-documents") {
+      window.location.href = "/important-documents";
+      setNavOpen(false);
+      return;
+    }
+
     const section = document.getElementById(sectionId)
     if (section) {
       section.scrollIntoView({ behavior: "smooth" })
@@ -148,6 +155,7 @@ export default function Home() {
     { name: "Team", id: "team" },
     { name: "Contact", id: "contact" },
     { name: "Complaints", id: "complaints" },
+    { name: "Important Documents", id: "important-documents" },
   ]
 
   // Services data
